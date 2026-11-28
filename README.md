@@ -81,9 +81,10 @@ As ilustrações são em SVG e eu gerei com um script em Python (`_scripts/gerar
 
 ### 7. Testes
 - [x] Contraste de todas as cores calculado pela fórmula da WCAG
-- [x] Site inteiro usado só pelo teclado (Tab, Enter, Esc, setas)
-- [x] Zoom de 200% e texto em 150% pelo painel
-- [x] Testado no tamanho de celular pelo DevTools
+- [x] Esc fecha os painéis e o foco volta pro botão que abriu
+- [x] Texto em 150% pelo painel sem quebrar o layout
+- [x] Testado em tela de celular (390px)
+- [x] Formulário enviado vazio pra ver as mensagens de erro
 
 ### 8. GitHub
 Fui fazendo commits por etapa (estrutura, css, componentes, acessibilidade, documentação) e publiquei no GitHub Pages.
