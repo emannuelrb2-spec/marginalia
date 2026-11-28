@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entre ou crie sua conta na Marginália para assinar o clube de leitura e acompanhar seus pedidos.">
+  <title>Entrar · Marginália</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/preferencias.js"></script>
+</head>
+<body>
+  <a class="pular-link" href="#formularios">Pular para o formulário</a>
+
+  <main class="login">
+    <section class="login__arte" aria-label="Citação">
+      <blockquote>“Um livro é um sonho que você segura com as mãos.”</blockquote>
+      <p>— Neil Gaiman</p>
+    </section>
+
+    <section class="login__lado" id="formularios">
+      <div class="login__linha">
+        <a href="index.html" class="logo" aria-label="Marginália, voltar para a página inicial">
+          <img src="assets/img/logo.svg" alt="" width="36" height="36"><span>Marginália</span>
+        </a>
+        <div class="cabecalho__acoes">
+          <button class="icone-botao" id="tema-alternar" aria-label="Ativar modo escuro" title="Alternar modo claro/escuro">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+          <button class="icone-botao" id="a11y-abrir" aria-haspopup="dialog" aria-controls="painel-a11y" aria-label="Abrir painel de acessibilidade">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="4" r="2"/><path d="M4 8h16v2h-5v4l2 7h-2l-2-6h-2l-2 6H7l2-7v-4H4z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <h1>Bem-vindo de volta</h1>
+      <p>Entre para acompanhar pedidos e o seu clube de leitura.</p>
+
+      <div class="abas" role="tablist" aria-label="Entrar ou cadastrar">
+        <button class="aba" type="button" role="tab" id="aba-entrar" aria-selected="true" aria-controls="painel-entrar">Entrar</button>
+        <button class="aba" type="button" role="tab" id="aba-cadastro" aria-selected="false" aria-controls="painel-cadastro" tabindex="-1">Criar conta</button>
+      </div>
+
+      <!-- ENTRAR -->
+      <div role="tabpanel" id="painel-entrar" aria-labelledby="aba-entrar">
+        <form class="formulario" id="form-login" novalidate>
+          <div class="campo">
+            <label for="login-email">E-mail</label>
+            <input id="login-email" type="email" autocomplete="email" required aria-describedby="erro-login-email">
+            <p class="campo__erro" id="erro-login-email" aria-live="polite"></p>
+          </div>
+          <div class="campo campo--senha">
+            <label for="login-senha">Senha</label>
+            <input id="login-senha" type="password" autocomplete="current-password" required aria-describedby="erro-login-senha">
+            <button type="button" class="mostrar-senha" data-alvo="login-senha" aria-pressed="false">Mostrar</button>
+          </div>
+          <p class="campo__erro" id="erro-login-senha" aria-live="polite"></p>
+          <div class="login__linha">
+            <label class="checkbox"><input type="checkbox" id="lembrar"> Lembrar de mim</label>
+            <a href="#" id="esqueci">Esqueci minha senha</a>
+          </div>
+          <button type="submit" class="botao botao--cheio">Entrar</button>
+          <p class="formulario__status" id="status-login" role="status"></p>
+          <p class="campo__dica">Demonstração: use <strong>leitor@marginalia.com</strong> e a senha <strong>livros123</strong>.</p>
+        </form>
+      </div>
+
+      <!-- CADASTRO -->
+      <div role="tabpanel" id="painel-cadastro" aria-labelledby="aba-cadastro" hidden>
+        <form class="formulario" id="form-cadastro" novalidate>
+          <div class="campo">
+            <label for="cad-nome">Nome completo</label>
+            <input id="cad-nome" type="text" autocomplete="name" required aria-describedby="erro-cad-nome">
+            <p class="campo__erro" id="erro-cad-nome" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="cad-email">E-mail</label>
+            <input id="cad-email" type="email" autocomplete="email" required aria-describedby="erro-cad-email">
+            <p class="campo__erro" id="erro-cad-email" aria-live="polite"></p>
+          </div>
+          <div class="campo campo--senha">
+            <label for="cad-senha">Senha</label>
+            <input id="cad-senha" type="password" autocomplete="new-password" required aria-describedby="forca-texto erro-cad-senha">
+            <button type="button" class="mostrar-senha" data-alvo="cad-senha" aria-pressed="false">Mostrar</button>
+          </div>
+          <div class="forca" aria-hidden="true"><span id="forca-barra"></span></div>
+          <p class="campo__dica" id="forca-texto">Use 8 ou mais caracteres, com letras e números.</p>
+          <p class="campo__erro" id="erro-cad-senha" aria-live="polite"></p>
+          <label class="checkbox"><input type="checkbox" id="cad-clube"> Quero assinar o Clube Marginália (R$ 69/mês)</label>
+          <button type="submit" class="botao botao--cheio">Criar conta</button>
+          <p class="formulario__status" id="status-cadastro" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Painel de acessibilidade (mesmo da página inicial) -->
+  <div class="painel-fundo" id="painel-fundo" hidden></div>
+  <aside class="painel" id="painel-a11y" role="dialog" aria-modal="true" aria-labelledby="titulo-a11y" hidden>
+    <div class="painel__topo">
+      <h2 id="titulo-a11y">Acessibilidade</h2>
+      <button class="icone-botao" data-fechar aria-label="Fechar painel de acessibilidade">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <fieldset class="painel__grupo">
+      <legend>Tema</legend>
+      <div class="segmentado">
+        <button type="button" data-tema="claro" aria-pressed="true">Claro</button>
+        <button type="button" data-tema="escuro" aria-pressed="false">Escuro</button>
+        <button type="button" data-tema="contraste" aria-pressed="false">Alto contraste</button>
+      </div>
+    </fieldset>
+    <fieldset class="painel__grupo">
+      <legend>Tamanho do texto: <output id="fonte-valor">100%</output></legend>
+      <div class="segmentado">
+        <button type="button" id="fonte-menos" aria-label="Diminuir texto">A−</button>
+        <button type="button" id="fonte-padrao">Padrão</button>
+        <button type="button" id="fonte-mais" aria-label="Aumentar texto">A+</button>
+      </div>
+    </fieldset>
+    <fieldset class="painel__grupo">
+      <legend>Leitura</legend>
+      <label class="interruptor"><input type="checkbox" id="opt-dislexia"> Fonte para dislexia (espaçada)</label>
+      <label class="interruptor"><input type="checkbox" id="opt-links"> Sublinhar todos os links</label>
+      <label class="interruptor"><input type="checkbox" id="opt-movimento"> Reduzir animações</label>
+    </fieldset>
+    <button type="button" class="botao botao--contorno botao--cheio" id="a11y-resetar">Restaurar padrões</button>
+  </aside>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="js/a11y.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

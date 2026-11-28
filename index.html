@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Marginália — livraria independente e clube de leitura em Brasília. Curadoria feita por leitores, café e encontros mensais.">
+  <title>Marginália · Livraria e Clube de Leitura</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Aplica tema/fonte salvos ANTES de desenhar a página (evita "piscar" claro→escuro) -->
+  <script src="js/preferencias.js"></script>
+</head>
+<body>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="cabecalho">
+    <div class="container cabecalho__linha">
+      <a href="index.html" class="logo" aria-label="Marginália, página inicial">
+        <img src="assets/img/logo.svg" alt="" width="36" height="36">
+        <span>Marginália</span>
+      </a>
+
+      <button class="menu-botao" aria-expanded="false" aria-controls="menu-principal">
+        <span class="sr-only">Abrir menu</span>
+        <span class="menu-botao__barra" aria-hidden="true"></span>
+      </button>
+
+      <nav id="menu-principal" class="menu" aria-label="Principal">
+        <ul>
+          <li><a href="#vitrine">Vitrine</a></li>
+          <li><a href="#clube">Clube</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a href="login.html" class="botao botao--contorno">Entrar</a></li>
+        </ul>
+      </nav>
+
+      <div class="cabecalho__acoes">
+        <button class="icone-botao" id="tema-alternar" aria-label="Ativar modo escuro" title="Alternar modo claro/escuro">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path class="icone-lua" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icone-botao" id="a11y-abrir" aria-haspopup="dialog" aria-controls="painel-a11y" aria-label="Abrir painel de acessibilidade" title="Acessibilidade">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="4" r="2"/><path d="M4 8h16v2h-5v4l2 7h-2l-2-6h-2l-2 6H7l2-7v-4H4z"/></svg>
+        </button>
+        <button class="icone-botao sacola" id="sacola-abrir" aria-label="Sacola, 0 itens" title="Sacola">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 7V6a6 6 0 0 1 12 0v1h3l-1 15H4L3 7zm2 0h8V6a4 4 0 0 0-8 0z"/></svg>
+          <span class="sacola__contador" aria-hidden="true">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ============ CARROSSEL ============ -->
+    <section class="carrossel" aria-roledescription="carrossel" aria-label="Destaques da Marginália">
+      <div class="carrossel__trilho" id="carrossel-trilho"></div>
+      <div class="carrossel__controles container">
+        <button class="icone-botao icone-botao--claro" id="carrossel-anterior" aria-label="Slide anterior">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="carrossel__pontos" id="carrossel-pontos" role="group" aria-label="Escolher slide"></div>
+        <button class="icone-botao icone-botao--claro" id="carrossel-pausar" aria-label="Pausar rotação automática">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path class="icone-pausa" d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg>
+        </button>
+        <button class="icone-botao icone-botao--claro" id="carrossel-proximo" aria-label="Próximo slide">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ CARTÕES EXPLICATIVOS ============ -->
+    <section id="como-funciona" class="secao container" aria-labelledby="titulo-como-funciona">
+      <p class="sobretitulo">Por que a Marginália</p>
+      <h2 id="titulo-como-funciona">Uma livraria pequena, de propósito</h2>
+      <div class="grade grade--3">
+        <article class="cartao-info">
+          <img src="assets/img/icone-curadoria.svg" alt="" width="56" height="56">
+          <h3>Curadoria humana</h3>
+          <p>Nada de algoritmo. Cada título da vitrine tem um bilhete escrito à mão por quem leu e recomendou.</p>
+        </article>
+        <article class="cartao-info">
+          <img src="assets/img/icone-clube.svg" alt="" width="56" height="56">
+          <h3>Clube mensal</h3>
+          <p>Um livro por mês, um encontro presencial na última sexta. Você lê no seu ritmo e chega para conversar.</p>
+        </article>
+        <article class="cartao-info">
+          <img src="assets/img/icone-entrega.svg" alt="" width="56" height="56">
+          <h3>Entrega de bicicleta</h3>
+          <p>No Plano Piloto, entregamos de bike em até 24h. Sem embalagem plástica, só papel kraft e barbante.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ VITRINE: ABAS + BUSCA + CARTÕES ============ -->
+    <section id="vitrine" class="secao secao--fundo" aria-labelledby="titulo-vitrine">
+      <div class="container">
+        <p class="sobretitulo">Vitrine</p>
+        <h2 id="titulo-vitrine">Encontre sua próxima leitura</h2>
+
+        <form class="busca" role="search" id="form-busca">
+          <label for="campo-busca" class="sr-only">Buscar por título ou autor</label>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" id="campo-busca" placeholder="Buscar por título ou autor…" autocomplete="off">
+          <select id="ordenar" aria-label="Ordenar resultados">
+            <option value="relevancia">Destaques primeiro</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+            <option value="titulo">Título (A–Z)</option>
+          </select>
+        </form>
+
+        <div class="abas" role="tablist" aria-label="Categorias" id="abas"></div>
+
+        <p class="resultado-info" id="resultado-info" aria-live="polite"></p>
+        <div class="grade grade--livros" id="grade-livros" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- ============ CLUBE ============ -->
+    <section id="clube" class="secao container clube" aria-labelledby="titulo-clube">
+      <div class="clube__texto">
+        <p class="sobretitulo">Clube de leitura</p>
+        <h2 id="titulo-clube">Ler sozinho é bom. Conversar depois é melhor.</h2>
+        <p>O Clube Marginália reúne leitores toda última sexta-feira do mês. A assinatura inclui o livro do mês, o café do encontro e 10% de desconto em qualquer compra.</p>
+        <ul class="lista-check">
+          <li>Livro do mês entregue em casa</li>
+          <li>Encontro presencial com mediação</li>
+          <li>Grupo para conversar entre os encontros</li>
+        </ul>
+        <a href="login.html#cadastro" class="botao">Assinar por R$ 69/mês</a>
+      </div>
+      <figure class="clube__figura">
+        <img src="assets/img/clube-encontro.svg" alt="Ilustração de um encontro do clube: pessoas sentadas em poltronas segurando livros, com uma luminária ao fundo" width="520" height="400" loading="lazy">
+        <figcaption>Encontro de outubro: <cite>Ideias para Adiar o Fim do Mundo</cite>.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section id="contato" class="secao secao--fundo" aria-labelledby="titulo-contato">
+      <div class="container contato">
+        <div>
+          <p class="sobretitulo">Contato</p>
+          <h2 id="titulo-contato">Fale com a gente</h2>
+          <p>Procurando um livro que não está na vitrine? Quer levar o clube para sua empresa? Mande uma mensagem.</p>
+          <address class="contato__dados">
+            <p><strong>Endereço:</strong> CLN 408, Bloco B, Loja 12 — Asa Norte, Brasília/DF</p>
+            <p><strong>Horário:</strong> terça a sábado, 10h às 20h</p>
+            <p><strong>E-mail:</strong> <a href="mailto:ola@marginalia.exemplo">ola@marginalia.exemplo</a></p>
+          </address>
+        </div>
+
+        <form class="formulario" id="form-contato" novalidate>
+          <div class="campo">
+            <label for="nome">Nome <span aria-hidden="true">*</span></label>
+            <input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="erro-nome">
+            <p class="campo__erro" id="erro-nome" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="email">E-mail <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="erro-email">
+            <p class="campo__erro" id="erro-email" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="assunto">Assunto</label>
+            <select id="assunto" name="assunto">
+              <option>Encomendar um livro</option>
+              <option>Clube de leitura</option>
+              <option>Eventos e parcerias</option>
+              <option>Outro assunto</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="mensagem">Mensagem <span aria-hidden="true">*</span></label>
+            <textarea id="mensagem" name="mensagem" rows="5" required aria-describedby="erro-mensagem dica-mensagem"></textarea>
+            <p class="campo__dica" id="dica-mensagem"><span id="contador-mensagem">0</span>/500 caracteres</p>
+            <p class="campo__erro" id="erro-mensagem" aria-live="polite"></p>
+          </div>
+          <label class="checkbox">
+            <input type="checkbox" name="novidades"> Quero receber a newsletter mensal
+          </label>
+          <button type="submit" class="botao">Enviar mensagem</button>
+          <p class="formulario__status" id="status-contato" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="rodape">
+    <div class="container rodape__grade">
+      <div>
+        <a href="index.html" class="logo logo--rodape">
+          <img src="assets/img/logo.svg" alt="" width="32" height="32"><span>Marginália</span>
+        </a>
+        <p>Livraria independente e clube de leitura. Brasília, desde 2026.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <h2 class="rodape__titulo">Navegar</h2>
+        <ul>
+          <li><a href="#vitrine">Vitrine</a></li>
+          <li><a href="#clube">Clube de leitura</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a href="login.html">Entrar / Cadastrar</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="rodape__titulo">Acessibilidade</h2>
+        <p>Este site segue as diretrizes WCAG 2.1 nível AA. Encontrou alguma barreira? <a href="#contato">Avise a gente</a>.</p>
+      </div>
+    </div>
+    <p class="rodape__copy container">© 2026 Marginália. Projeto acadêmico de Desenvolvimento de Interfaces.</p>
+  </footer>
+
+  <!-- ============ PAINEL DE ACESSIBILIDADE ============ -->
+  <div class="painel-fundo" id="painel-fundo" hidden></div>
+  <aside class="painel" id="painel-a11y" role="dialog" aria-modal="true" aria-labelledby="titulo-a11y" hidden>
+    <div class="painel__topo">
+      <h2 id="titulo-a11y">Acessibilidade</h2>
+      <button class="icone-botao" data-fechar aria-label="Fechar painel de acessibilidade">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <fieldset class="painel__grupo">
+      <legend>Tema</legend>
+      <div class="segmentado">
+        <button type="button" data-tema="claro" aria-pressed="true">Claro</button>
+        <button type="button" data-tema="escuro" aria-pressed="false">Escuro</button>
+        <button type="button" data-tema="contraste" aria-pressed="false">Alto contraste</button>
+      </div>
+    </fieldset>
+    <fieldset class="painel__grupo">
+      <legend>Tamanho do texto: <output id="fonte-valor">100%</output></legend>
+      <div class="segmentado">
+        <button type="button" id="fonte-menos" aria-label="Diminuir texto">A−</button>
+        <button type="button" id="fonte-padrao">Padrão</button>
+        <button type="button" id="fonte-mais" aria-label="Aumentar texto">A+</button>
+      </div>
+    </fieldset>
+    <fieldset class="painel__grupo">
+      <legend>Leitura</legend>
+      <label class="interruptor"><input type="checkbox" id="opt-dislexia"> Fonte para dislexia (espaçada)</label>
+      <label class="interruptor"><input type="checkbox" id="opt-links"> Sublinhar todos os links</label>
+      <label class="interruptor"><input type="checkbox" id="opt-movimento"> Reduzir animações</label>
+    </fieldset>
+    <button type="button" class="botao botao--contorno botao--cheio" id="a11y-resetar">Restaurar padrões</button>
+  </aside>
+
+  <!-- ============ SACOLA ============ -->
+  <aside class="painel painel--direita" id="painel-sacola" role="dialog" aria-modal="true" aria-labelledby="titulo-sacola" hidden>
+    <div class="painel__topo">
+      <h2 id="titulo-sacola">Sua sacola</h2>
+      <button class="icone-botao" data-fechar aria-label="Fechar sacola">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <ul class="sacola__lista" id="sacola-lista"></ul>
+    <p class="sacola__total">Total: <strong id="sacola-total">R$ 0,00</strong></p>
+    <a href="login.html" class="botao botao--cheio">Finalizar compra</a>
+  </aside>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/a11y.js"></script>
+  <script src="js/carrossel.js"></script>
+  <script src="js/vitrine.js"></script>
+  <script src="js/sacola.js"></script>
+  <script src="js/contato.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
