@@ -179,6 +179,7 @@ svg path[d^="M15 5"], svg path[d^="M9 5"], svg path[d^="M6 6"], svg path[d^="M15
     linear-gradient(90deg, rgba(0,0,0,.25) 0 6px, transparent 6px 100%),
     var(--capa-fundo);
 }
+.cartao-livro__capa:has(.selo) { padding-top: 3rem; } /* o selo tava ficando em cima do titulo */
 .cartao-livro__capa strong { font-family: var(--fonte-titulo); font-size: 1.15rem; line-height: 1.2; }
 .cartao-livro__capa span { font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; }
 .selo {
