@@ -68,6 +68,9 @@
 /* ---------- 2. BASE ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
+/* sem isso o display:flex do painel ganhava do atributo hidden e o painel ficava aberto */
+[hidden] { display: none !important; }
+
 html {
   font-size: calc(100% * var(--escala-fonte));
   scroll-behavior: smooth;
@@ -363,9 +366,10 @@ svg path[d^="M15 5"], svg path[d^="M9 5"], svg path[d^="M6 6"], svg path[d^="M15
   transform: translate(-50%, 150%); padding: .85rem 1.4rem;
   color: var(--sobre-primaria); background: var(--primaria);
   border-radius: 999px; box-shadow: var(--sombra); font-weight: 600;
-  transition: transform .35s ease;
+  transition: transform .35s ease, visibility .35s;
+  visibility: hidden;
 }
-.aviso.visivel { transform: translate(-50%, 0); }
+.aviso.visivel { transform: translate(-50%, 0); visibility: visible; }
 
 /* ---------- 7. LOGIN ---------- */
 .login { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
